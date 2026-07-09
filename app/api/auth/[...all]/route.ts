@@ -1,4 +1,6 @@
-import { auth } from "@/lib/auth"; // path to your auth file
-import { toNextJsHandler } from "better-auth/next-js";
+import NextAuth from "next-auth";
+import { authOptions } from "@/lib/auth"; // Assuming authOptions are defined in lib/auth.ts
 
-export const { POST, GET } = toNextJsHandler(auth);
+const handler = NextAuth(authOptions);
+
+export { handler as GET, handler as POST };
